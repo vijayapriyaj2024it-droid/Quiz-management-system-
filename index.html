@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IT Quiz — Rajalakshmi Engineering College</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Static BG layers -->
+<canvas id="bg"></canvas>
+<div class="grid-overlay"></div>
+<div class="scan"></div>
+
+<!-- Blobs -->
+<div class="blob" style="width:500px;height:500px;top:-100px;left:-150px;background:radial-gradient(#7700ff,transparent);animation-duration:14s"></div>
+<div class="blob" style="width:400px;height:400px;top:20%;right:-100px;background:radial-gradient(#00f5ff,transparent);animation-duration:11s;animation-delay:-4s"></div>
+<div class="blob" style="width:350px;height:350px;bottom:-80px;left:30%;background:radial-gradient(#ff00ff,transparent);animation-duration:16s;animation-delay:-8s"></div>
+<div class="blob" style="width:300px;height:300px;bottom:20%;right:10%;background:radial-gradient(#ff6600,transparent);animation-duration:13s;animation-delay:-2s"></div>
+
+<!-- Corner SVGs -->
+<div class="corner c-tl"><svg viewBox="0 0 60 60" fill="none"><path d="M2 30 L2 2 L30 2" stroke="#00f5ff" stroke-width="1.5" opacity=".7"/><path d="M2 2 L12 2 L12 12" stroke="#ff00ff" stroke-width="1" opacity=".5"/><circle cx="2" cy="2" r="2" fill="#00f5ff"/></svg></div>
+<div class="corner c-tr"><svg viewBox="0 0 60 60" fill="none"><path d="M2 30 L2 2 L30 2" stroke="#00f5ff" stroke-width="1.5" opacity=".7"/><path d="M2 2 L12 2 L12 12" stroke="#ff00ff" stroke-width="1" opacity=".5"/><circle cx="2" cy="2" r="2" fill="#00f5ff"/></svg></div>
+<div class="corner c-bl"><svg viewBox="0 0 60 60" fill="none"><path d="M2 30 L2 2 L30 2" stroke="#00f5ff" stroke-width="1.5" opacity=".7"/><path d="M2 2 L12 2 L12 12" stroke="#ff00ff" stroke-width="1" opacity=".5"/><circle cx="2" cy="2" r="2" fill="#00f5ff"/></svg></div>
+<div class="corner c-br"><svg viewBox="0 0 60 60" fill="none"><path d="M2 30 L2 2 L30 2" stroke="#00f5ff" stroke-width="1.5" opacity=".7"/><path d="M2 2 L12 2 L12 12" stroke="#ff00ff" stroke-width="1" opacity=".5"/><circle cx="2" cy="2" r="2" fill="#00f5ff"/></svg></div>
+
+<div id="root" style="position:relative;z-index:2;min-height:100vh"></div>
+
+<!-- React CDN -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- Canvas BG script -->
+<script src="bg.js"></script>
+
+<!-- Main App -->
+<script type="text/babel" src="app.js"></script>
+
+</body>
+</html>

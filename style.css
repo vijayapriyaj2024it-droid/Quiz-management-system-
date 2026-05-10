@@ -1,0 +1,128 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow-x:hidden}
+body{background:#06030f;font-family:'Share Tech Mono',monospace;color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06030f}
+::-webkit-scrollbar-thumb{background:linear-gradient(#00f5ff,#ff00ff);border-radius:2px}
+
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.blob{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;opacity:.35;animation:blobMove ease-in-out infinite}
+@keyframes blobMove{0%,100%{transform:scale(1) translate(0,0)}33%{transform:scale(1.1) translate(40px,-30px)}66%{transform:scale(.9) translate(-30px,40px)}}
+
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(0,245,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.04) 1px,transparent 1px);
+background-size:50px 50px}
+
+.scan{position:fixed;left:0;right:0;height:2px;z-index:1;pointer-events:none;
+background:linear-gradient(90deg,transparent,rgba(0,245,255,.6),rgba(255,0,255,.4),transparent);
+animation:scan 5s linear infinite}
+@keyframes scan{0%{top:-2%;opacity:0}5%{opacity:1}95%{opacity:1}100%{top:102%;opacity:0}}
+
+.corner{position:fixed;width:60px;height:60px;z-index:1;pointer-events:none}
+.corner svg{width:100%;height:100%}
+.c-tl{top:10px;left:10px}
+.c-tr{top:10px;right:10px;transform:scaleX(-1)}
+.c-bl{bottom:10px;left:10px;transform:scaleY(-1)}
+.c-br{bottom:10px;right:10px;transform:scale(-1)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes glow{0%,100%{text-shadow:0 0 10px currentColor,0 0 20px currentColor}50%{text-shadow:0 0 20px currentColor,0 0 40px currentColor,0 0 60px currentColor}}
+@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes runBorder{0%{background-position:0 50%}100%{background-position:300% 50%}}
+@keyframes shimText{0%,100%{background-position:0%}50%{background-position:100%}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+
+.fade-up{animation:fadeUp .5s ease forwards}
+.fade-in{animation:fadeIn .4s ease forwards}
+
+.glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;position:relative;overflow:hidden;
+}
+.glass-cyan{border-color:rgba(0,245,255,.25)}
+.glass-pink{border-color:rgba(255,0,255,.25)}
+
+.grad-text{
+  background:linear-gradient(90deg,#00f5ff,#ff00ff,#00ff88,#ff6600,#00f5ff);
+  background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:shimText 4s linear infinite;
+}
+
+.btn{
+  position:relative;background:transparent;cursor:pointer;border:none;
+  font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;padding:12px 26px;border-radius:8px;
+  color:#fff;transition:all .3s;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;border-radius:8px;padding:1.5px;
+  background:linear-gradient(90deg,#00f5ff,#ff00ff,#00ff88,#ff6600,#00f5ff);
+  background-size:300% auto;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:runBorder 3s linear infinite;
+}
+.btn::after{content:'';position:absolute;inset:0;border-radius:8px;
+  background:linear-gradient(135deg,rgba(0,245,255,.12),rgba(255,0,255,.08));opacity:0;transition:opacity .3s}
+.btn:hover::after,.btn:active::after{opacity:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,245,255,.2)}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+
+.opt{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  color:rgba(200,220,255,.8);font-family:'Share Tech Mono',monospace;
+  font-size:clamp(13px,3vw,15px);padding:14px 16px;text-align:left;
+  cursor:pointer;transition:all .25s;letter-spacing:.4px;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt:hover:not(:disabled){border-color:rgba(0,245,255,.5);color:#00f5ff;background:rgba(0,245,255,.08);transform:translateX(4px)}
+.opt.correct{border-color:#00ff88!important;color:#00ff88!important;background:rgba(0,255,136,.12)!important;transform:translateX(4px)}
+.opt.wrong{border-color:#ff4466!important;color:#ff4466!important;background:rgba(255,68,102,.12)!important}
+.opt:disabled{cursor:not-allowed}
+
+.cyber-input{
+  width:100%;background:rgba(0,245,255,.05);
+  border:1px solid rgba(0,245,255,.25);border-radius:10px;
+  color:#00f5ff;font-family:'Share Tech Mono',monospace;
+  font-size:16px;padding:13px 16px;outline:none;letter-spacing:1.5px;transition:all .3s;
+}
+.cyber-input::placeholder{color:rgba(0,245,255,.25)}
+.cyber-input:focus{border-color:#00f5ff;background:rgba(0,245,255,.1);box-shadow:0 0 20px rgba(0,245,255,.15)}
+
+.seg{flex:1;height:5px;border-radius:2px;transition:background .4s}
+
+.timer-ring{transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4}
+.timer-fill{fill:none;stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+
+.chip{
+  font-family:'Share Tech Mono';font-size:10px;letter-spacing:1px;
+  padding:4px 10px;border-radius:4px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.4)
+}
+
+.lb-head{display:grid;grid-template-columns:46px 1fr 68px 80px;padding:9px 14px;
+  background:rgba(0,245,255,.06);border-bottom:1px solid rgba(0,245,255,.1)}
+.lb-row{display:grid;grid-template-columns:46px 1fr 68px 80px;padding:13px 14px;
+  border-bottom:1px solid rgba(255,255,255,.04);align-items:center;transition:background .2s}
+.lb-row:hover{background:rgba(255,255,255,.03)}
+.lb-row.top{background:linear-gradient(90deg,rgba(0,255,136,.06),transparent)}
+
+@media(max-width:480px){
+  .btn{padding:11px 18px;font-size:10px}
+  .opt{padding:12px 13px;font-size:13px}
+}
+@media(max-width:380px){
+  .lb-head,.lb-row{grid-template-columns:38px 1fr 56px 60px;padding:10px 10px}
+}
