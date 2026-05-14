@@ -1,7 +1,7 @@
-# 📘 Online Quiz Management System
+# 📘 Quiz Management System
 
 ## Overview
-The Online Quiz Management System is a web-based application designed to create, manage, and evaluate quizzes efficiently. It supports role-based access for admins, instructors, and students, enabling smooth quiz creation, participation, and result analysis.
+The Quiz Management System is a web-based application designed to create, manage, and evaluate quizzes efficiently. It supports role-based access for admins, instructors, and students, enabling smooth quiz creation, participation, and result analysis.
 
 ---
 
